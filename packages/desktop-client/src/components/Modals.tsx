@@ -13,6 +13,7 @@ import { useDispatch } from '#redux';
 
 import { EditSyncAccount } from './banksync/EditSyncAccount';
 import { AccountAutocompleteModal } from './modals/AccountAutocompleteModal';
+import { AccountDetailsModal } from './modals/AccountDetailsModal';
 import { AccountGroupsModal } from './modals/AccountGroupsModal';
 import { AccountMenuModal } from './modals/AccountMenuModal';
 import { AccountReconcileModal } from './modals/AccountReconcileModal';
@@ -144,6 +145,9 @@ export function Modals() {
 
         case 'add-local-account':
           return <CreateLocalAccountModal key={key} />;
+
+        case 'account-details':
+          return <AccountDetailsModal key={key} {...modal.options} />;
 
         case 'account-groups':
           return <AccountGroupsModal key={key} {...modal.options} />;

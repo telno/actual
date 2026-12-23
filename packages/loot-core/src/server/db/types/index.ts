@@ -38,6 +38,14 @@ export type DbAccount = {
     | 'not-configured'
     | null;
   account_group_id?: DbAccountGroup['id'] | null;
+  user_id?: DbBudgetUser['id'] | null;
+};
+
+export type DbBudgetUser = {
+  id: string;
+  name: string;
+  sort_order: number;
+  tombstone: 1 | 0;
 };
 
 export type DbAccountGroup = {

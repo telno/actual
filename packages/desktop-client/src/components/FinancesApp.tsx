@@ -45,6 +45,7 @@ import {
   GeneralSettings,
   Settings,
   SettingsIndex,
+  UsersSettings,
 } from './settings';
 import { FloatableSidebar } from './sidebar';
 import { SidebarMenuRoute } from './sidebar/SidebarMenuRoute';
@@ -429,6 +430,7 @@ export function FinancesApp() {
                     <Route path="/settings" element={<Settings />}>
                       <Route index element={<SettingsIndex />} />
                       <Route path="general" element={<GeneralSettings />} />
+                      <Route path="users" element={<UsersSettings />} />
                       <Route
                         path="schedules"
                         element={

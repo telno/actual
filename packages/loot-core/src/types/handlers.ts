@@ -2,6 +2,7 @@ import type { AccountGroupsHandlers } from '#server/account-groups/app';
 import type { AccountHandlers } from '#server/accounts/app';
 import type { AdminHandlers } from '#server/admin/app';
 import type { AuthHandlers } from '#server/auth/app';
+import type { BudgetUsersHandlers } from '#server/budget-users/app';
 import type { BudgetHandlers } from '#server/budget/app';
 import type { BudgetFileHandlers } from '#server/budgetfiles/app';
 import type { DashboardHandlers } from '#server/dashboard/app';
@@ -42,6 +43,7 @@ export type Handlers = {} & ServerHandlers &
   ToolsHandlers &
   AccountHandlers &
   AccountGroupsHandlers &
+  BudgetUsersHandlers &
   PayeesHandlers &
   SpreadsheetHandlers &
   SyncHandlers &

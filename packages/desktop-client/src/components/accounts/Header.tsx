@@ -43,6 +43,7 @@ import { FiltersStack } from '#components/filters/FiltersStack';
 import type { SavedFilter } from '#components/filters/SavedFilterMenuButton';
 import { NotesButton } from '#components/NotesButton';
 import { SelectedTransactionsButton } from '#components/transactions/SelectedTransactionsButton';
+import { useAccountDetailLabels } from '#hooks/useAccountDetailLabels';
 import { useDateFormat } from '#hooks/useDateFormat';
 import { useFeatureFlag } from '#hooks/useFeatureFlag';
 import { useLocale } from '#hooks/useLocale';
@@ -309,6 +310,13 @@ export function AccountHeader({
                 onSaveName={onSaveName}
               />
             </View>
+
+            {account && (
+              <AccountDetails
+                account={account}
+                onPress={() => onMenuSelect('account-details')}
+              />
+            )}
 
             <Balances
               balanceQuery={balanceQuery}
@@ -614,6 +622,33 @@ function AccountSyncSidebar({
   );
 }
 
+type AccountDetailsProps = {
+  account: AccountEntity;
+  onPress: () => void;
+};
+
+function AccountDetails({ account, onPress }: AccountDetailsProps) {
+  const { t } = useTranslation();
+  const { user, type } = useAccountDetailLabels(account);
+  const details = [user, type].filter(label => label != null);
+
+  if (details.length === 0) {
+    return null;
+  }
+
+  return (
+    <Button
+      variant="bare"
+      aria-label={t('Set user and type')}
+      onPress={onPress}
+      style={{ color: theme.pageTextSubdued, marginLeft: -5 }}
+      data-testid="account-details"
+    >
+      {details.join(' · ')}
+    </Button>
+  );
+}
+
 type AccountNameFieldProps = {
   account?: AccountEntity;
   accountName: string;
@@ -740,6 +775,7 @@ type AccountMenuProps = {
       | 'toggle-reconciled'
       | 'toggle-net-worth-chart'
       | 'manage-columns'
+      | 'account-details'
       | 'account-group',
   ) => void;
 };
@@ -780,6 +816,10 @@ function AccountMenu({
         {
           name: 'manage-columns',
           text: t('Manage table columns'),
+        },
+        {
+          name: 'account-details',
+          text: t('Set user and type'),
         },
         ...(newSidebarUIEnabled
           ? [

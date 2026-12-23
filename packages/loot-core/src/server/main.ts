@@ -15,6 +15,7 @@ import { app as adminApp } from './admin/app';
 import { installAPI } from './api';
 import { aqlQuery } from './aql';
 import { app as authApp } from './auth/app';
+import { app as budgetUsersApp } from './budget-users/app';
 import { app as budgetApp } from './budget/app';
 import { app as budgetFilesApp } from './budgetfiles/app';
 import { app as dashboardApp } from './dashboard/app';
@@ -148,6 +149,7 @@ app.combine(
   transactionsApp,
   accountsApp,
   accountGroupsApp,
+  budgetUsersApp,
   payeesApp,
   spreadsheetApp,
   syncApp,

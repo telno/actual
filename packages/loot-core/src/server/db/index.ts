@@ -44,6 +44,7 @@ import type {
   DbAccount,
   DbAccountGroup,
   DbBank,
+  DbBudgetUser,
   DbCategory,
   DbCategoryGroup,
   DbCategoryMapping,
@@ -887,6 +888,62 @@ export async function deleteAccountGroup(group: Pick<DbAccountGroup, 'id'>) {
       await update('accounts', { id: account.id, account_group_id: null });
     }
     await delete_('account_groups', group.id);
+  });
+}
+
+export function getBudgetUsers() {
+  return all<DbBudgetUser>(
+    `SELECT * FROM budget_users WHERE tombstone = 0 ORDER BY sort_order, id`,
+  );
+}
+
+async function validateBudgetUserName(
+  name: string,
+  id: DbBudgetUser['id'] | null = null,
+): Promise<string> {
+  const trimmed = name.trim();
+  if (!trimmed) {
+    throw new Error('A user name is required.');
+  }
+  const users = await getBudgetUsers();
+  const existingUser = users.find(
+    user => user.id !== id && user.name.toUpperCase() === trimmed.toUpperCase(),
+  );
+  if (existingUser) {
+    throw new Error(`A user named '${existingUser.name}' already exists.`);
+  }
+  return trimmed;
+}
+
+export async function insertBudgetUser(
+  user: Pick<DbBudgetUser, 'name'>,
+): Promise<DbBudgetUser['id']> {
+  const name = await validateBudgetUserName(user.name);
+  const users = await getBudgetUsers();
+  const sort_order = (users.at(-1)?.sort_order ?? 0) + SORT_INCREMENT;
+  return insertWithUUID('budget_users', { name, sort_order });
+}
+
+export async function updateBudgetUser(
+  user: Pick<DbBudgetUser, 'id' | 'name'>,
+) {
+  const name = await validateBudgetUserName(user.name, user.id);
+  return update('budget_users', { id: user.id, name });
+}
+
+export async function deleteBudgetUser(user: Pick<DbBudgetUser, 'id'>) {
+  const accounts = await all<Pick<DbAccount, 'id'>>(
+    `SELECT id FROM accounts WHERE user_id = ? AND tombstone = 0`,
+    [user.id],
+  );
+
+  // Best-effort under CRDT sync, as in `deleteAccountGroup`: consumers must
+  // treat a ref to a missing user as unset
+  await batchMessages(async () => {
+    for (const account of accounts) {
+      await update('accounts', { id: account.id, user_id: null });
+    }
+    await delete_('budget_users', user.id);
   });
 }
 

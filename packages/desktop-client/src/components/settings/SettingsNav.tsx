@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
 import { useResponsive } from '@actual-app/components/hooks/useResponsive';
-import { SvgCog, SvgPylon } from '@actual-app/components/icons/v1';
+import { SvgCog, SvgPylon, SvgUser } from '@actual-app/components/icons/v1';
 import { SvgSettingsSliderAlternate } from '@actual-app/components/icons/v2';
 import { theme } from '@actual-app/components/theme';
 import { spacing } from '@actual-app/components/tokens';
@@ -53,6 +53,7 @@ export function SettingsNav() {
         Icon={SvgCog}
         to="/settings/general"
       />
+      <SettingsNavLink title={t('Users')} Icon={SvgUser} to="/settings/users" />
       {menuItems.map(item => (
         <SettingsNavLink
           key={item.id}

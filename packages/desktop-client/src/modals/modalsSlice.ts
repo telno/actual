@@ -65,6 +65,12 @@ export type Modal =
       name: 'add-local-account';
     }
   | {
+      name: 'account-details';
+      options: {
+        accountId: AccountEntity['id'];
+      };
+    }
+  | {
       name: 'account-groups';
       options: {
         accountId: AccountEntity['id'];

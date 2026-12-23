@@ -19,6 +19,8 @@ export type APIAccountEntity = Pick<AccountEntity, 'id' | 'name'> & {
   closed?: boolean;
   balance_current?: number | null;
   account_group_id?: string | null;
+  type?: AccountEntity['type'];
+  user_id?: AccountEntity['user_id'];
 };
 
 export const accountModel = {
@@ -32,6 +34,8 @@ export const accountModel = {
       closed: account.closed ? true : false,
       balance_current: account.balance_current ?? null,
       account_group_id: account.account_group_id ?? null,
+      type: account.type ?? null,
+      user_id: account.user_id ?? null,
     };
   },
 

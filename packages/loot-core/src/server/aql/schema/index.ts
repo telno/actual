@@ -79,6 +79,15 @@ export const schema = {
     last_sync: f('string'),
     bank_sync_status: f('string'),
     account_group_id: f('id', { ref: 'account_groups' }),
+    type: f('string'),
+    // Joins to nothing for a shared account (see SHARED_USER_ID)
+    user_id: f('id', { ref: 'budget_users' }),
+  },
+  budget_users: {
+    id: f('id'),
+    name: f('string'),
+    sort_order: f('float'),
+    tombstone: f('boolean'),
   },
   account_groups: {
     id: f('id'),
@@ -296,6 +305,7 @@ export const schemaConfig: SchemaConfig = {
         case 'accounts':
           return ['sort_order', 'name'];
         case 'account_groups':
+        case 'budget_users':
           return ['sort_order', 'id'];
         case 'dashboard_pages':
           return ['sort_order', 'id'];

@@ -17,6 +17,7 @@
       "default": "./src/browser-preload.js"
     },
     "#account-groups": "./src/account-groups/index.ts",
+    "#budget-users": "./src/budget-users/index.ts",
     "#accounts": "./src/accounts/index.ts",
     "#budget": "./src/budget/index.ts",
     "#payees": "./src/payees/index.ts",

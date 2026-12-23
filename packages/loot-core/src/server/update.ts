@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 
 import { makeViews, schema, schemaConfig } from './aql';
 import * as db from './db';
+import { ensureLocalSchema } from './local-schema';
 import * as migrations from './migrate/migrations';
 
 // Managing the init/update process
@@ -33,5 +34,6 @@ async function updateViews() {
 
 export async function updateVersion() {
   await runMigrations();
+  ensureLocalSchema(db.getDatabase());
   await updateViews();
 }

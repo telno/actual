@@ -32,6 +32,7 @@ import { ApiKeys } from './ApiKeys';
 import { AuthSettings } from './AuthSettings';
 import { Backups } from './Backups';
 import { BudgetTypeSettings } from './BudgetTypeSettings';
+import { BudgetUsers } from './BudgetUsers';
 import { CurrencySettings } from './Currency';
 import { EncryptionSettings } from './Encryption';
 import { ExperimentalFeatures } from './Experimental';
@@ -303,6 +304,16 @@ export function GeneralSettings() {
         {isElectron() && <Backups />}
         <ExportBudget />
       </SettingsGroup>
+    </SettingsSections>
+  );
+}
+
+export function UsersSettings() {
+  const { t } = useTranslation();
+
+  return (
+    <SettingsSections title={t('Users')}>
+      <BudgetUsers />
     </SettingsSections>
   );
 }

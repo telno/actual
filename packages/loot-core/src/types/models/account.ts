@@ -1,5 +1,8 @@
+import type { AccountType, SHARED_USER_ID } from '#shared/accounts';
+
 import type { AccountGroupEntity } from './account-group';
 import type { BankSyncProviders } from './bank-sync';
+import type { BudgetUserEntity } from './budget-user';
 
 export type AccountEntity = {
   id: string;
@@ -10,6 +13,9 @@ export type AccountEntity = {
   last_reconciled: string | null;
   tombstone: 0 | 1;
   account_group_id: AccountGroupEntity['id'] | null;
+  type: AccountType | null;
+  // Who the account belongs to; null when that hasn't been set
+  user_id: BudgetUserEntity['id'] | typeof SHARED_USER_ID | null;
 
   // Sync fields
   account_id: string | null;

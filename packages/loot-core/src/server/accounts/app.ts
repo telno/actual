@@ -19,6 +19,7 @@ import { getPrefs } from '#server/prefs';
 import { getServer } from '#server/server-config';
 import { batchMessages } from '#server/sync';
 import { undoable, withUndo } from '#server/undo';
+import { isAccountType } from '#shared/accounts';
 import { isNonProductionEnvironment } from '#shared/environment';
 import { dayFromDate } from '#shared/months';
 import * as monthUtils from '#shared/months';
@@ -97,15 +98,25 @@ async function updateAccount({
   name,
   last_reconciled,
   account_group_id,
+  type,
+  user_id,
 }: Pick<AccountEntity, 'id'> &
   Partial<
-    Pick<AccountEntity, 'name' | 'last_reconciled' | 'account_group_id'>
+    Pick<
+      AccountEntity,
+      'name' | 'last_reconciled' | 'account_group_id' | 'type' | 'user_id'
+    >
   >) {
+  if (type != null && !isAccountType(type)) {
+    throw new Error(`Unknown account type: ${String(type)}`);
+  }
   await db.update('accounts', {
     id,
     ...(name !== undefined && { name }),
     ...(last_reconciled && { last_reconciled }),
     ...(account_group_id !== undefined && { account_group_id }),
+    ...(type !== undefined && { type }),
+    ...(user_id !== undefined && { user_id }),
   });
   return {};
 }
@@ -135,6 +146,8 @@ async function getAccounts(): Promise<AccountEntity[]> {
         last_sync: dbAccount.last_sync ?? null,
         bank_sync_status: dbAccount.bank_sync_status ?? null,
         account_group_id: dbAccount.account_group_id ?? null,
+        type: isAccountType(dbAccount.type) ? dbAccount.type : null,
+        user_id: dbAccount.user_id ?? null,
       }) satisfies AccountEntity,
   );
 }

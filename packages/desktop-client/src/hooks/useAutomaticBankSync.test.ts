@@ -44,6 +44,8 @@ function account(overrides: Partial<AccountEntity> = {}): AccountEntity {
   return {
     id: 'account-1',
     account_group_id: null,
+    type: null,
+    user_id: null,
     name: 'Checking',
     offbudget: 0,
     closed: 0,

@@ -7,6 +7,7 @@ import { accountGroupQueries } from './account-groups';
 import { accountQueries } from './accounts';
 import { resetSync, sync } from './app/appSlice';
 import { budgetBoundsQueries, categoryQueries } from './budget';
+import { budgetUserQueries } from './budget-users';
 import {
   closeAndDownloadBudget,
   uploadBudget,
@@ -170,6 +171,12 @@ export function listenForSyncEvent(store: AppStore, queryClient: QueryClient) {
       if (tables.includes('account_groups')) {
         void queryClient.invalidateQueries({
           queryKey: accountGroupQueries.lists(),
+        });
+      }
+
+      if (tables.includes('budget_users')) {
+        void queryClient.invalidateQueries({
+          queryKey: budgetUserQueries.lists(),
         });
       }
 

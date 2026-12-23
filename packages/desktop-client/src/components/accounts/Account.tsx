@@ -892,6 +892,7 @@ class AccountInternal extends PureComponent<
       | 'toggle-reconciled'
       | 'toggle-net-worth-chart'
       | 'manage-columns'
+      | 'account-details'
       | 'account-group',
   ) => {
     const accountId = this.props.accountId!;
@@ -930,6 +931,18 @@ class AccountInternal extends PureComponent<
         break;
       case 'close':
         void this.props.dispatch(openAccountCloseModal({ accountId }));
+        break;
+      case 'account-details':
+        this.props.dispatch(
+          pushModal({
+            modal: {
+              name: 'account-details',
+              options: {
+                accountId,
+              },
+            },
+          }),
+        );
         break;
       case 'account-group':
         this.props.dispatch(
